@@ -330,7 +330,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Author
 
-**Muhammad Bager**
+**Muhammadbager**
 - GitHub: [@Muhammadbager](https://github.com/Muhammadbager)
 - Repository: [UserManagementAPI](https://github.com/Muhammadbager/UserManagementAPI)
 
