@@ -1,0 +1,140 @@
+### Test User Management API with Middleware
+
+### ===========================================
+### AUTHENTICATION TESTS
+### ===========================================
+
+### Test 1: Access without token (should return 401)
+GET https://localhost:7043/api/users
+Content-Type: application/json
+
+###
+
+### Test 2: Access with valid token in header
+GET https://localhost:7043/api/users
+Authorization: Bearer demo-token-123
+Content-Type: application/json
+
+###
+
+### Test 3: Access with valid token in query parameter
+GET https://localhost:7043/api/users?token=admin-token-456
+Content-Type: application/json
+
+###
+
+### Test 4: Access with invalid token (should return 401)
+GET https://localhost:7043/api/users
+Authorization: Bearer invalid-token
+Content-Type: application/json
+
+###
+
+### ===========================================
+### ENDPOINTS THAT SKIP AUTHENTICATION
+### ===========================================
+
+### Test 5: Swagger UI (should work without auth)
+GET https://localhost:7043/swagger
+
+###
+
+### Test 6: Paginated users (configured to skip auth for demo)
+GET https://localhost:7043/api/users/paged?page=1&pageSize=5
+Content-Type: application/json
+
+###
+
+### ===========================================
+### ERROR HANDLING TESTS
+### ===========================================
+
+### Test 7: Create user with valid token and valid data
+POST https://localhost:7043/api/users
+Authorization: Bearer user-token-789
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "email": "alice.johnson@techhive.com",
+  "phoneNumber": "+1-555-0104",
+  "department": "Marketing",
+  "position": "Marketing Manager"
+}
+
+###
+
+### Test 8: Create user with invalid data (should return 400 with error middleware)
+POST https://localhost:7043/api/users
+Authorization: Bearer demo-token-123
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Test",
+  "email": "invalid-email",
+  "phoneNumber": "invalid-phone"
+}
+
+###
+
+### Test 9: Get user by ID with valid token
+GET https://localhost:7043/api/users/1
+Authorization: Bearer test-token-abc
+Content-Type: application/json
+
+###
+
+### Test 10: Get non-existent user (should return 404)
+GET https://localhost:7043/api/users/999
+Authorization: Bearer demo-token-123
+Content-Type: application/json
+
+###
+
+### Test 11: Update user with valid token
+PUT https://localhost:7043/api/users/1
+Authorization: Bearer admin-token-456
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@techhive.com",
+  "phoneNumber": "+1-555-0101",
+  "department": "Engineering",
+  "position": "Lead Developer"
+}
+
+###
+
+### Test 12: Delete user with valid token
+DELETE https://localhost:7043/api/users/2
+Authorization: Bearer user-token-789
+Content-Type: application/json
+
+###
+
+### ===========================================
+### LOGGING TESTS
+### ===========================================
+
+### Test 13: Multiple requests to test logging middleware
+GET https://localhost:7043/api/users
+Authorization: Bearer demo-token-123
+Content-Type: application/json
+
+###
+
+GET https://localhost:7043/api/users
+Authorization: Bearer admin-token-456
+Content-Type: application/json
+
+###
+
+GET https://localhost:7043/api/users
+Authorization: Bearer user-token-789
+Content-Type: application/json
+
+###
